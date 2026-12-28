@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<title>Reincarnated as a Lesser Slime God</title>
+	<meta name="description" content="Make slimes, grow planets and build your own galaxy. Download the game for Android. The PC version is coming soon.">
+	<meta name="theme-color" content="#160838">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Reincarnated as a Lesser Slime God">
+	<meta property="og:description" content="Make slimes, grow planets and build your own galaxy. Free to download for Android.">
+	<meta property="og:url" content="https://digitalrewired-flowstate.github.io/slimegod/">
+	<meta property="og:image" content="https://digitalrewired-flowstate.github.io/slimegod/assets/share.jpg">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" href="assets/icon.png" type="image/png">
+	<link rel="apple-touch-icon" href="assets/icon.png">
+	<link rel="preload" href="assets/lilita.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="assets/logo.webp" as="image">
+	<link rel="stylesheet" href="css/style.css">
+	<script type="importmap">{ "imports": { "three": "./js/vendor/three.module.min.js" } }</script>
+</head>
+<body>
+	<header class="nav" id="nav">
+		<a class="brand" href="#top" aria-label="Back to the top"><img src="assets/icon.png" alt="" width="40" height="40"><span>Slime God</span></a>
+		<nav aria-label="Main"><a href="#hats">Hats</a><a href="#tree">God Tree</a><a href="#battle">Battle Slimes</a></nav>
+		<a class="btn small" href="#download" data-dl="nav">Download</a>
+	</header>
+
+	<main id="top">
+		<section class="hero">
+			<canvas id="planet" aria-label="A little planet full of slimes. Drag to spin it, tap it to use your power." role="img"></canvas>
+			<div class="hero-copy">
+				<h1><img src="assets/logo.webp" width="1100" height="512" alt="Reincarnated as a Lesser Slime God" fetchpriority="high"></h1>
+				<p class="lead">You died. You came back as goo. Now you have a planet to run and a lot of hungry slimes.</p>
+				<div class="cta">
+					<a class="btn" id="heroDl" href="#download" data-dl="hero">Download the game</a>
+					<p class="fine" id="heroNote">Free to download</p>
+				</div>
+			</div>
+			<div class="powers" role="group" aria-label="Choose a god power, then tap the planet">
+				<button data-power="plant" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M22 40V26C13 27 7 22 6 12c10-1 16 3 18 10 2-6 8-10 17-9-1 9-6 13-15 13v14z"/></svg><b>0</b><span>Plant</span></button>
+				<button data-power="slime" class="big" aria-pressed="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill-rule="evenodd" d="M24 9C13 9 7 18 6 30c-.4 6 3 9 9 9h18c6 0 9.4-3 9-9C41 18 35 9 24 9zm-7.5 11.5a3 3.6 0 1 1 0 7.2 3 3.6 0 0 1 0-7.2zm15 0a3 3.6 0 1 1 0 7.2 3 3.6 0 0 1 0-7.2z"/></svg><b>0</b><span>Slime</span></button>
+				<button data-power="meteor" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M42 5 27 13l5-8L16 15l3-7C9 14 5 22 5 29a14 14 0 0 0 28 0c0-3-1-6-2-8l8-9-7 3z"/><circle cx="19" cy="29" r="7" fill="#7b1fb8"/></svg><b>0</b><span>Meteor</span></button>
+			</div>
+			<p class="hint">Drag to spin. Tap the planet to use your power.</p>
+		</section>
+
+		<section class="hats" id="hats">
+			<div class="wrap split">
+				<div>
+					<h2>Give every slime a hat</h2>
+					<p>Spin the Cosmic Gumball machine and win hats and trails. Once you have one, you never lose it.</p>
+					<div class="chips" id="hatPick" role="group" aria-label="Choose a hat">
+						<button data-hat="crown" aria-pressed="true">Little crown</button>
+						<button data-hat="tophat" aria-pressed="false">Top hat</button>
+						<button data-hat="fools" aria-pressed="false">Fool's hat</button>
+						<button data-hat="cone" aria-pressed="false">Traffic cone</button>
+						<button data-hat="skullcap" aria-pressed="false">Spiked skullcap</button>
+						<button data-hat="" aria-pressed="false">No hat</button>
+					</div>
+					<h3>Six rarities</h3>
+					<p>Climb the God Tree to improve your odds of making the rare ones.</p>
+					<div class="chips rare" id="rarePick" role="group" aria-label="Choose a rarity">
+						<button data-r="0" style="--r:#b9c4d6" aria-pressed="false">Common</button>
+						<button data-r="1" style="--r:#4aa8ff" aria-pressed="false">Rare</button>
+						<button data-r="2" style="--r:#b667ff" aria-pressed="false">Epic</button>
+						<button data-r="3" style="--r:#ffab2e" aria-pressed="false">Legendary</button>
+						<button data-r="4" style="--r:#ff4f7d" aria-pressed="true">Mythic</button>
+						<button data-r="5" style="--r:#ffe564" aria-pressed="false">Godly</button>
+					</div>
+				</div>
+				<div class="card3d" id="card3d" style="--r:#ff4f7d">
+					<div class="card-top"><strong id="cardName">Mythic</strong><span id="cardStars" aria-hidden="true">★★★★★</span></div>
+					<canvas id="wardrobe" role="img" aria-label="A slime wearing the hat you chose. Tap it to change its colour."></canvas>
+					<p>Tap the slime to change its goo</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="tree" id="tree">
+			<div class="wrap">
+				<h2>Climb the God Tree</h2>
+				<p class="mid">You start with nothing but a debt. A hundred levels later, you're a proper god.</p>
+				<ol id="treeList">
+					<li><b>2</b><div><h3>Poop to Riches</h3><p>Your slimes poop crystals. You sell them. Everyone's happy.</p></div></li>
+					<li><b>4</b><div><h3>Meteor Power</h3><p>Smash asteroids before they reach your planet, and slimes that get hungry enough to bite.</p></div></li>
+					<li><b>38</b><div><h3>Create Planets</h3><p>Pick a point on a solar system's rings and make a new world there, from small to colossal.</p></div></li>
+					<li><b>42</b><div><h3>Reverse Time</h3><p>Lost a favourite? You have an hour to bring it back.</p></div></li>
+					<li><b>45</b><div><h3>Combine</h3><p>Fuse two slimes of the same rarity into one stronger slime.</p></div></li>
+					<li><b>74</b><div><h3>Mass Teleport</h3><p>Move a whole planet of slimes to another world in one go.</p></div></li>
+					<li><b>89</b><div><h3>Mutate</h3><p>Push a slime up a rarity. Usually. It might also go on a rampage.</p></div></li>
+					<li class="top"><b>100</b><div><h3>Slime God</h3><p>The best odds of a Godly slime in the game, and a title you've earned.</p></div></li>
+				</ol>
+			</div>
+		</section>
+
+		<section class="battle" id="battle">
+			<div class="wrap">
+				<h2>Then send them into battle</h2>
+				<p class="mid">Trade crystals for booster packs and build a deck of ten slimes and four spells. In Battle Slimes the cards flip themselves and the slimes jump out to fight. You choose when to drop in a spell or call for backup.</p>
+				<div class="fan" id="fan">
+					<figure style="--r:#4aa8ff;--i:-2"><div><img src="assets/s-rare.webp" alt="" loading="lazy" width="520" height="520"></div><figcaption>Rare<i>★★</i></figcaption></figure>
+					<figure style="--r:#b667ff;--i:-1"><div><img src="assets/s-epic.webp" alt="" loading="lazy" width="520" height="520"></div><figcaption>Epic<i>★★★</i></figcaption></figure>
+					<figure style="--r:#ffe564;--i:0"><div><img src="assets/s-godly.webp" alt="" loading="lazy" width="520" height="520"></div><figcaption>Godly<i>★★★★★★</i></figcaption></figure>
+					<figure style="--r:#ffab2e;--i:1"><div><img src="assets/s-legendary.webp" alt="" loading="lazy" width="520" height="520"></div><figcaption>Legendary<i>★★★★</i></figcaption></figure>
+					<figure style="--r:#ff4f7d;--i:2"><div><img src="assets/s-mythic.webp" alt="" loading="lazy" width="520" height="520"></div><figcaption>Mythic<i>★★★★★</i></figcaption></figure>
+				</div>
+			</div>
+		</section>
+
+		<section class="download" id="download">
+			<div class="wrap">
+				<h2 id="dlTitle">Get the game</h2>
+				<div class="dl" id="dlCards">
+					<article data-os="android">
+						<svg class="os" viewBox="0 0 48 48" aria-hidden="true"><path d="M13 17.5 9.2 11a1.3 1.3 0 0 1 2.3-1.3l3.9 6.7a23 23 0 0 1 17.2 0l3.9-6.7a1.3 1.3 0 0 1 2.3 1.3L35 17.5C41 21 45 27 45.5 34h-43C3 27 7 21 13 17.5zM14 29a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm20 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+						<h3>Android</h3>
+						<p class="meta" id="apkMeta">Version 0.27, 92 MB. Android 7.1 or newer.</p>
+						<a class="btn" id="apkBtn" href="https://github.com/DigitalRewired-FlowState/slimegod-releases/releases/download/v29/SlimeGod-0.27.apk">Download for Android</a>
+						<ol class="steps">
+							<li>Open the file when it has downloaded.</li>
+							<li>Android asks once if your browser may install apps. Allow it.</li>
+							<li>Tap Install. New versions then arrive inside the game.</li>
+						</ol>
+						<p class="fine">The game isn't on the Play Store yet, so Android may say it doesn't know the publisher.</p>
+					</article>
+					<article data-os="windows" class="soon">
+						<svg class="os" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 11.5 21.5 9v14H5zM24 8.7 43 6v17H24zM5 25.5h16.5v14L5 37zM24 25.5h19v17l-19-2.7z"/></svg>
+						<h3>PC</h3>
+						<p class="meta" id="pcMeta">The Windows version is coming soon.</p>
+						<a class="btn" id="pcBtn" hidden>Download for PC</a>
+						<div class="qr" id="qr"><img src="assets/qr.svg" alt="QR code for this website" width="190" height="190" loading="lazy"><p>Scan this with an Android phone to play today.</p></div>
+					</article>
+				</div>
+				<p class="mid fine" id="appleNote">There's no iPhone, iPad or Mac version yet.</p>
+				<details class="news" id="news" open>
+					<summary>What's new in version <span id="newsVer">0.27</span></summary>
+					<ul id="newsList">
+						<li>Controller support: move through menus with the D-pad and spin the planet with the stick</li>
+						<li>New full-screen settings, with tabs</li>
+						<li>UFOs with glowing rim lights</li>
+						<li>Cleaner planet and sun forming</li>
+						<li>Speed and stability improvements</li>
+					</ul>
+				</details>
+			</div>
+		</section>
+	</main>
+
+	<footer><img src="assets/logo.webp" alt="" width="220" height="102" loading="lazy"><p>Made by <a href="https://digitalrewired.com">Digital Rewired</a>. © <span id="year">2026</span></p></footer>
+
+	<script src="js/main.js" defer></script>
+	<script type="module" src="js/scenes.js"></script>
+</body>
+</html>
